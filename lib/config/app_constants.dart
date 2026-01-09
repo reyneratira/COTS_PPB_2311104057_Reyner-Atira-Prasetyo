@@ -3,7 +3,7 @@ class AppConstants {
       "https://rpblbedyqmnzpowbumzd.supabase.co/rest/v1";
 
   static const String supabaseAnonKey =
-      "eyJhbGciOiJlUzI1NilsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZil6InJwYmxiZWR5cW1uenBvd2J1bXpkliwicm9sZSI6lmFub24iLCJpYXQiOjE3NTgxMjcxMjYslmV4cCI6MjA3MzcwMzEyNn0.QaMJlyqhZcPorbFUplmZAynz3o210xDfq_exf2wUrTs";
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwYmxiZWR5cW1uenBvd2J1bXpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxMjcxMjYsImV4cCI6MjA3MzcwMzEyNn0.QaMJlyqhZcPorbFUpImZAynz3o2l0xDfq_exf2wUrTs";
 
   static const Map<String, String> headers = {
     "apikey": supabaseAnonKey,
