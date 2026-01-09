@@ -11,11 +11,14 @@ class RecipeService {
       headers: AppConstants.headers,
     );
 
+    print('Response Status: ${response.statusCode}');
+    print('Response Body: ${response.body}');
+
     if (response.statusCode == 200) {
       final List data = json.decode(response.body);
       return data.map((e) => Recipe.fromJson(e)).toList();
     } else {
-      throw Exception('Gagal mengambil data resep');
+      throw Exception('Gagal: ${response.statusCode} - ${response.body}');
     }
   }
 
@@ -28,13 +31,29 @@ class RecipeService {
     return response.statusCode == 201;
   }
 
-  // Sesuai API 3 - PATCH Update Task (Edit: catatan) [cite: 191]
+  // Sesuai API 3 - PATCH
   Future<bool> updateNote(int id, String newNote) async {
-    final response = await http.patch(
-      Uri.parse('${AppConstants.baseUrl}/recipes?id=eq.$id'),
-      headers: AppConstants.headers,
-      body: json.encode({'note': newNote}),
-    );
-    return response.statusCode == 200 || response.statusCode == 204;
+    // URL harus menyertakan query param ?id=eq.ID
+    final url = Uri.parse('${AppConstants.baseUrl}/recipes?id=eq.$id');
+
+    print("Patching Note to: $url"); // Debug URL
+
+    try {
+      final response = await http.patch(
+        url,
+        headers: AppConstants
+            .headers, // Header wajib
+        body: json.encode({
+          "note":
+              newNote, // body berisi field yang bisa diupdate dalam format JSON
+        }),
+      );
+
+      print("Patch Response: ${response.statusCode} ${response.body}"); // buat cek di terminal
+      return response.statusCode == 200 || response.statusCode == 204;
+    } catch (e) {
+      print("Error patching note: $e");
+      return false;
+    }
   }
 }

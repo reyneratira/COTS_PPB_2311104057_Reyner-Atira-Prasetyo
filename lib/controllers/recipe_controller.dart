@@ -40,9 +40,12 @@ class RecipeController extends ChangeNotifier {
     return success;
   }
 
-  Future<bool> updateRecipeNote(int id, String note) async {
-    bool success = await _service.updateNote(id, note);
-    if (success) await fetchRecipes();
+  Future<bool> updateRecipeNote(int id, String newNote) async {
+    final success = await _service.updateNote(id, newNote);
+    if (success) {
+      await fetchRecipes(); 
+      notifyListeners();
+    }
     return success;
   }
 }
